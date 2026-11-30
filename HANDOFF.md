@@ -2,6 +2,16 @@
 
 每次收工更新這一頁。最新的放最上面，舊的可以刪。規則見 `CLAUDE.md`。
 
+## 2026-11-30：Gemini 儲值，後端部署第 16 版
+
+- Miranda 儲值了 Gemini。新影片回到雲端流程：Gemini 直接讀 YouTube 網址聽寫（不用下載、不用 Mac），分析也由 Gemini 寫。
+- **後端部署到第 16 版**，內容是 `main` 的 commit `04d5f10`（`supabase/functions/ingest/` 兩個檔案）。分段整理改成新格式 `segs[].body`，跟她那 36 支一致。
+- 驗證：測試帳號跑了兩支台大網路程式課。
+  - `z7H7WC-s8B4`（17 分鐘，第 15 版）：約 3 分鐘完成，中文聽寫品質不錯，中英夾雜術語保留原文。
+  - `7SaeZKo6I08`（20 分鐘，第 16 版）：約 4 分鐘完成，7 段全部有 `body`，`trail` 沒有錯誤。
+- 她的 `seWlwD8-5hg`（The New King of Podcasts）在儲值前失敗，留給她自己在 Reader 按重試。
+- 新影片的分析現在是 Gemini 寫的，不是 Claude（沒有設定 `ANTHROPIC_API_KEY`）。PR #38 的 Mac desk 流程（Whisper + claude -p）沒有合併，留著當備援。
+
 ## 2026-11-25：她的 36 支影片全部改成新格式
 
 - 36 支影片的分析都已由 Claude 寫好並寫回資料庫（`work.by = claude`，每段都有 `body`）。
